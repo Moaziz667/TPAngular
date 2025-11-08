@@ -1,0 +1,22 @@
+<div class="bg-white p-3 rounded-md shadow-sm flex flex-wrap items-center gap-3">
+  <div class="flex items-center space-x-2">
+    <label class="text-sm font-medium text-gray-700">Status</label>
+    <select [(ngModel)]="filters.status" (change)="onChange()"
+            class="block w-40 border border-gray-200 rounded px-2 py-1 text-sm bg-white">
+      <option value="">All</option>
+      <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+    </select>
+  </div>
+
+  <div class="flex items-center space-x-2">
+    <label class="text-sm font-medium text-gray-700">Priority</label>
+    <select [(ngModel)]="filters.priority" (change)="onChange()"
+            class="block w-40 border border-gray-200 rounded px-2 py-1 text-sm bg-white">
+      <option value="">All</option>
+      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+    </select>
+  </div>
+
+  <button type="button" (click)="filters = {}; onChange()"
+          class="ml-auto bg-gray-100 hover:bg-gray-200 text-sm px-3 py-1 rounded">Clear</button>
+</div>

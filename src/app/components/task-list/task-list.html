@@ -1,0 +1,30 @@
+	<app-task-filter [filters]="filters" (filterChange)="onFilterChange($event)" class="mb-4"></app-task-filter>
+
+    <div *ngIf="filteredTasks?.length; else empty">
+        <ul class="space-y-3">
+        <li *ngFor="let task of filteredTasks; trackBy: trackByTask"
+        class="flex items-center bg-white/50 rounded-xl p-3 shadow-sm hover:shadow-md transition"
+        [ngClass]="{
+          'border-l-4 border-yellow-400': task.status === 'En attente',
+          'border-l-4 border-blue-400': task.status === 'En cours',
+          'border-l-4 border-green-400': task.status === 'Terminé'
+        }"
+        [appHighlightStatus]="task.status">
+        <div class="flex-1 min-w-0">
+                <div class="font-semibold truncate" [ngClass]="task.priority | priorityColor">{{ task.title }}</div>
+            <div class="text-sm text-gray-500 mt-1">Priority: {{ task.priority }} • Status: {{ task.status }}</div>
+        </div>
+        <div class="ml-4 flex items-center space-x-2">
+            <app-task-item-actions [task]="task"
+                (edit)="onEdit($event)"
+                (toggleStatus)="onToggleStatus($event)"
+                (delete)="onDelete($event)"></app-task-item-actions>
+        </div>
+</li>
+
+            </ul>
+    </div>
+
+	<ng-template #empty>
+		<div class="text-gray-500">No tasks to display.</div>
+	</ng-template>

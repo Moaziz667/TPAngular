@@ -1,0 +1,18 @@
+<div *ngIf="project; else noSelection" class="mx-2 bg-white/70 backdrop-blur-sm border border-gray-100 p-6 rounded-2xl shadow-md">
+  <div class="flex justify-between items-center mb-4">
+    <h3 class="text-lg font-semibold text-gray-900">Détails du projet</h3>
+    <button (click)="onClose()" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-md text-sm">Fermer</button>
+  </div>
+  <p class="text-sm text-gray-700"><strong>Nom :</strong> {{ project.name }}</p>
+  <p class="text-sm text-gray-600 mt-3"><strong>Description :</strong> {{ project.description }}</p>
+  <div class="mt-4">
+    <label class="text-sm text-gray-600">Progression du projet</label>
+    <div class="mt-2">
+      <app-progress-bar [progress]="getProgress(project)"></app-progress-bar>
+    </div>
+  </div>
+</div>
+
+<ng-template #noSelection>
+  <p class="text-gray-500">Sélectionnez un projet pour voir les détails.</p>
+</ng-template>

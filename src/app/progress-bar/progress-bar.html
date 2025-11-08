@@ -1,0 +1,15 @@
+<!-- Progress bar container -->
+<div class="w-full">
+  <div class="relative w-full bg-gray-200 rounded-md h-4 overflow-hidden" role="progressbar" [attr.aria-valuenow]="progress" aria-valuemin="0" aria-valuemax="100">
+    <div
+      class="h-full transition-all duration-300"
+      [style.width.%]="progress"
+      [ngClass]="{ 'bg-red-500': getColor() === 'low', 'bg-yellow-400': getColor() === 'medium', 'bg-green-500': getColor() === 'high' }"
+    ></div>
+  </div>
+
+  <div class="flex items-center justify-between mt-2 text-sm text-gray-700">
+    <span class="truncate">{{ progress | number:'1.0-0' }}% terminé</span>
+    <span class="text-xs text-gray-500">{{ progress < 100 ? 'En cours' : 'Terminé' }}</span>
+  </div>
+</div>

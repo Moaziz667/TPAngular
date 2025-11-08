@@ -1,0 +1,3 @@
+/* minimal actions styling */
+:host { display: inline-block; }
+button { background: transparent; border: none; cursor: pointer; }
